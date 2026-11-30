@@ -35,6 +35,8 @@ export { default as CartBody } from "./Order/CartPanel/CartBody";
 export { default as CheckoutBtn } from "./Order/CartPanel/CheckoutBtn";
 export { default as TotalPrice } from "./Order/CartPanel/TotalPrice";
 export { default as Checkout } from "./Checkout";
+export { default as MyOrders } from "./MyOrders";
+export { default as MyOrderCard } from "./myOrders/MyOrderCard";
 export { default as Jobs } from "./Jobs";
 export { default as JobCard } from "./jobs/JobCard";
 export { default as JobSalaryBadge } from "./jobs/JobSalaryBadge";

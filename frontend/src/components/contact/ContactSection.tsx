@@ -8,7 +8,6 @@ const ContactSection = () => {
     t("contact.checkboxItems.menu"),
     t("contact.checkboxItems.reservations"),
     t("contact.checkboxItems.feedback"),
-    t("contact.checkboxItems.partnership"),
   ];
 
   return (

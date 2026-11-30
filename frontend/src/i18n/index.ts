@@ -13,10 +13,12 @@ const resources = {
         cart: "Cart",
         jobs: "Jobs",
         contact: "Contact",
+        myOrders: "My Orders",
       },
       dropdown: {
         welcome: "Welcome",
         profile: "Profile",
+        myOrders: "My Orders",
         admin: "Admin",
         logout: "Logout",
       },
@@ -74,12 +76,11 @@ const resources = {
       contact: {
         title: "Contact Us",
         description:
-          "Whether you have a question about our artisanal process, want to book a large party, or simply want to say ciao, we're here.",
+          "If you have a question about our products or service, or want to make a reservation or place an order, we're here for you.",
         checkboxItems: {
-          menu: "Questions about our menu or ingredients",
-          reservations: "Reservations for large groups or events",
-          feedback: "Feedback about your experience",
-          partnership: "Partnership or catering inquiries",
+          menu: "Questions about our menu",
+          reservations: "Reservations",
+          feedback: "Your feedback",
         },
         form: {
           title: "Send us a Message !",
@@ -94,7 +95,7 @@ const resources = {
         details: {
           title: "The Details",
           locationTitle: "Peja",
-          locationAddress: "Street Wesley Clark",
+          locationAddress: "Street Wesley Clark, Pejë",
           phoneTitle: "Phone",
           phoneNumber: "049 359 225",
           emailTitle: "Email",
@@ -143,6 +144,34 @@ const resources = {
 
         alreadyHaveAccount: "Already have an account?",
         signIn: "Sign In",
+      },
+      myOrders: {
+        title: "My Orders",
+        subtitle: "Track the status of your orders.",
+        empty: "You haven't placed any orders yet.",
+        browseMenu: "Browse the menu",
+        loadError: "Could not load your orders.",
+        guestBanner:
+          "You're ordering as a guest. Your orders are saved on this device only.",
+        guestBannerLink: "Log in or create an account",
+        guestBannerSuffix: "to keep them on your account.",
+        order: "Order",
+        placedOn: "Placed on",
+        items: "Items",
+        total: "Total",
+        deliveryAddress: "Delivery address",
+        payment: "Cash on delivery",
+        status: {
+          pending: "Pending",
+          confirmed: "Confirmed",
+          delivered: "Delivered",
+          taken: "Picked up",
+          cancelled: "Cancelled",
+        },
+        orderType: {
+          delivery: "Delivery",
+          takeaway: "Takeaway",
+        },
       },
       jobs: {
         title: "Join Our Team",
@@ -205,6 +234,17 @@ const resources = {
           title: "Order Type",
           delivery: "Delivery",
           takeaway: "Takeaway",
+        },
+        customer: {
+          title: "Your Details",
+          name: "Full Name",
+          namePlaceholder: "e.g. John Doe",
+          nameRequired: "Name is required",
+          nameTooShort: "Name must be at least 2 characters",
+          phone: "Phone Number",
+          phonePlaceholder: "+383 44 000 000",
+          phoneRequired: "Phone number is required",
+          phoneInvalid: "Enter a valid phone number",
         },
         deliveryAddress: {
           title: "Delivery Address",
@@ -284,9 +324,6 @@ const resources = {
         menu: "Menu",
         contact: "Contact",
         followUs: "Follow Us",
-        socialHint: "Stay updated with our latest offers and news.",
-        location: "Rruga Dëshmorët e Kombit, Tirana, Albania",
-        phone: "+355 44 123 456",
         rights: "All rights reserved.",
       },
     },
@@ -302,10 +339,12 @@ const resources = {
         cart: "Shporta",
         jobs: "Punë",
         contact: "Kontakt",
+        myOrders: "Porositë e mia",
       },
       dropdown: {
         welcome: "Mirë se vini",
         profile: "Profili",
+        myOrders: "Porositë e mia",
         admin: "Admin",
         logout: "Dilni",
       },
@@ -364,12 +403,11 @@ const resources = {
       contact: {
         title: "Na Kontaktoni",
         description:
-          "Nëse keni një pyetje rreth procesit tonë artizanal, dëshironi të rezervoni për një grup të madh, ose thjesht dëshironi të thoni ciao, jemi këtu.",
+          "Nëse keni ndonjë pyetje rreth produkteve, shërbimit apo doni të bëni rezervim ose të porosisni, jemi këtu për ju.",
         checkboxItems: {
-          menu: "Pyetje rreth menusë ose përbërësve tanë",
-          reservations: "Rezervime për grupe të mëdha ose ngjarje",
-          feedback: "Komente rreth përvojës suaj",
-          partnership: "Pyetje për partneritet ose katering",
+          menu: "Pyetje rreth menusë",
+          reservations: "Rezervime",
+          feedback: "Vlerësimi (feedback) juaj",
         },
         form: {
           title: "Na dërgoni nje mesazh !",
@@ -384,7 +422,7 @@ const resources = {
         details: {
           title: "Detajet",
           locationTitle: "Pejë",
-          locationAddress: "Rruga Wesley Clark",
+          locationAddress: "Rruga Wesley Clark, Pejë",
           phoneTitle: "Telefoni",
           phoneNumber: "049 359 225",
           emailTitle: "Email",
@@ -433,6 +471,34 @@ const resources = {
 
         alreadyHaveAccount: "Keni tashmë një llogari?",
         signIn: "Kyçu",
+      },
+      myOrders: {
+        title: "Porositë e mia",
+        subtitle: "Ndiq statusin e porosive të tua.",
+        empty: "Nuk ke bërë ende asnjë porosi.",
+        browseMenu: "Shiko menunë",
+        loadError: "Porositë nuk u ngarkuan.",
+        guestBanner:
+          "Po porosit si mysafir. Porositë ruhen vetëm në këtë pajisje.",
+        guestBannerLink: "Kyçu ose krijo një llogari",
+        guestBannerSuffix: "për t'i ruajtur në llogarinë tënde.",
+        order: "Porosia",
+        placedOn: "Bërë më",
+        items: "Artikujt",
+        total: "Totali",
+        deliveryAddress: "Adresa e dërgesës",
+        payment: "Pagesë me para në dorë",
+        status: {
+          pending: "Në pritje",
+          confirmed: "E konfirmuar",
+          delivered: "E dërguar",
+          taken: "E marrë",
+          cancelled: "E anuluar",
+        },
+        orderType: {
+          delivery: "Dërgesë",
+          takeaway: "Me vete",
+        },
       },
       jobs: {
         title: "Bashkohu me ekipin tonë",
@@ -495,6 +561,17 @@ const resources = {
           title: "Lloji i Porosisë",
           delivery: "Dërgim",
           takeaway: "Merre Vetë",
+        },
+        customer: {
+          title: "Të Dhënat e Tua",
+          name: "Emri i Plotë",
+          namePlaceholder: "p.sh. Arben Krasniqi",
+          nameRequired: "Emri është i detyrueshëm",
+          nameTooShort: "Emri duhet të ketë të paktën 2 shkronja",
+          phone: "Numri i Telefonit",
+          phonePlaceholder: "+383 44 000 000",
+          phoneRequired: "Numri i telefonit është i detyrueshëm",
+          phoneInvalid: "Shkruaj një numër telefoni të vlefshëm",
         },
         deliveryAddress: {
           title: "Adresa e Dërgimit",
@@ -574,10 +651,6 @@ const resources = {
         menu: "Menu",
         contact: "Kontakt",
         followUs: "Na Ndiqni",
-        socialHint:
-          "Qëndroni të informuar për ofertat dhe lajmet tona më të fundit.",
-        location: "Rruga Dëshmorët e Kombit, Tiranë, Shqipëri",
-        phone: "+355 44 123 456",
         rights: "Të gjitha të drejtat e rezervuara.",
       },
     },

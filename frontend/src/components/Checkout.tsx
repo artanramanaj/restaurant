@@ -6,13 +6,17 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next"; // ← add
+import { addGuestOrder } from "@/utils/guestOrders";
 
 type FormValues = {
+  name: string;
+  phone: string;
   orderType: "delivery" | "takeaway";
   street?: string;
   city?: string;
-  phone?: string;
 };
+
+const PHONE_PATTERN = /^\+?[\d\s()-]{6,20}$/;
 
 const Checkout = () => {
   const { t } = useTranslation(); // ← add
@@ -30,10 +34,11 @@ const Checkout = () => {
     formState: { errors },
   } = useForm<FormValues>({
     defaultValues: {
+      name: userInfo?.username ?? "",
+      phone: "",
       orderType: "takeaway",
       street: "",
       city: "",
-      phone: "",
     },
   });
 
@@ -42,7 +47,8 @@ const Checkout = () => {
 
   const handlePlaceOrder = async (data: FormValues) => {
     try {
-      await createOrder({
+      const res = await createOrder({
+        customer: { name: data.name.trim(), phone: data.phone.trim() },
         items: items.map((item) => ({
           product: item._id,
           name: item.name,
@@ -56,14 +62,18 @@ const Checkout = () => {
           deliveryAddress: {
             street: data.street,
             city: data.city,
-            phone: data.phone,
           },
         }),
       }).unwrap();
 
+      // guests keep a reference to the order on this device
+      if (res.guestToken) {
+        addGuestOrder({ id: res.order._id, token: res.guestToken });
+      }
+
       dispatch(clearCart());
       toast.success(t("checkout.orderSuccess"));
-      navigate("/");
+      navigate("/my-orders");
     } catch (error: any) {
       toast.error(error?.data?.message || t("checkout.orderError"));
     }
@@ -90,10 +100,56 @@ const Checkout = () => {
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8">
           <div className="flex flex-col gap-8">
 
-            {/* 1. Order Type */}
+            {/* 1. Customer details */}
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <div className="flex items-center gap-3 mb-5">
                 <span className="w-7 h-7 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">1</span>
+                <h2 className="text-base font-bold text-gray-900 uppercase tracking-wide">
+                  {t("checkout.customer.title")}
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="checkout-name" className="text-[11px] font-bold tracking-widest uppercase text-gray-400">
+                    {t("checkout.customer.name")}
+                  </label>
+                  <input
+                    id="checkout-name"
+                    type="text"
+                    autoComplete="name"
+                    placeholder={t("checkout.customer.namePlaceholder")}
+                    {...register("name", {
+                      required: t("checkout.customer.nameRequired"),
+                      validate: (v) => v.trim().length >= 2 || t("checkout.customer.nameTooShort"),
+                    })}
+                    className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder-gray-300 outline-none focus:border-primary transition-colors"
+                  />
+                  {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="checkout-phone" className="text-[11px] font-bold tracking-widest uppercase text-gray-400">
+                    {t("checkout.customer.phone")}
+                  </label>
+                  <input
+                    id="checkout-phone"
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder={t("checkout.customer.phonePlaceholder")}
+                    {...register("phone", {
+                      required: t("checkout.customer.phoneRequired"),
+                      pattern: { value: PHONE_PATTERN, message: t("checkout.customer.phoneInvalid") },
+                    })}
+                    className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder-gray-300 outline-none focus:border-primary transition-colors"
+                  />
+                  {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone.message}</p>}
+                </div>
+              </div>
+            </div>
+
+            {/* 2. Order Type */}
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+              <div className="flex items-center gap-3 mb-5">
+                <span className="w-7 h-7 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">2</span>
                 <h2 className="text-base font-bold text-gray-900 uppercase tracking-wide">
                   {t("checkout.orderType.title")}
                 </h2>
@@ -116,11 +172,11 @@ const Checkout = () => {
               </div>
             </div>
 
-            {/* 2. Delivery Address */}
+            {/* 3. Delivery Address */}
             {orderType === "delivery" && (
               <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
                 <div className="flex items-center gap-3 mb-5">
-                  <span className="w-7 h-7 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">2</span>
+                  <span className="w-7 h-7 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">3</span>
                   <h2 className="text-base font-bold text-gray-900 uppercase tracking-wide">
                     {t("checkout.deliveryAddress.title")}
                   </h2>
@@ -138,41 +194,27 @@ const Checkout = () => {
                     />
                     {errors.street && <p className="text-red-500 text-xs mt-1">{errors.street.message}</p>}
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[11px] font-bold tracking-widest uppercase text-gray-400">
-                        {t("checkout.deliveryAddress.city")}
-                      </label>
-                      <input
-                        type="text"
-                        placeholder={t("checkout.deliveryAddress.cityPlaceholder")}
-                        {...register("city", { required: t("checkout.deliveryAddress.cityRequired") })}
-                        className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder-gray-300 outline-none focus:border-primary transition-colors"
-                      />
-                      {errors.city && <p className="text-red-500 text-xs mt-1">{errors.city.message}</p>}
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[11px] font-bold tracking-widest uppercase text-gray-400">
-                        {t("checkout.deliveryAddress.phone")}
-                      </label>
-                      <input
-                        type="text"
-                        placeholder={t("checkout.deliveryAddress.phonePlaceholder")}
-                        {...register("phone", { required: t("checkout.deliveryAddress.phoneRequired") })}
-                        className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder-gray-300 outline-none focus:border-primary transition-colors"
-                      />
-                      {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone.message}</p>}
-                    </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-[11px] font-bold tracking-widest uppercase text-gray-400">
+                      {t("checkout.deliveryAddress.city")}
+                    </label>
+                    <input
+                      type="text"
+                      placeholder={t("checkout.deliveryAddress.cityPlaceholder")}
+                      {...register("city", { required: t("checkout.deliveryAddress.cityRequired") })}
+                      className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder-gray-300 outline-none focus:border-primary transition-colors"
+                    />
+                    {errors.city && <p className="text-red-500 text-xs mt-1">{errors.city.message}</p>}
                   </div>
                 </div>
               </div>
             )}
 
-            {/* 3. Payment Method */}
+            {/* 4. Payment Method */}
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
               <div className="flex items-center gap-3 mb-5">
                 <span className="w-7 h-7 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">
-                  {orderType === "delivery" ? "3" : "2"}
+                  {orderType === "delivery" ? "4" : "3"}
                 </span>
                 <h2 className="text-base font-bold text-gray-900 uppercase tracking-wide">
                   {t("checkout.payment.title")}

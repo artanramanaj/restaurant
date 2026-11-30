@@ -1,6 +1,7 @@
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
+  FaEnvelope,
   FaFacebook,
   FaInstagram,
   FaMapMarkerAlt,
@@ -26,7 +27,11 @@ const Footer = () => {
     { type: "cart" as const, label: t("nav.cart") },
     { type: "link" as const, to: "/jobs", label: t("nav.jobs") },
     { type: "link" as const, to: "/contact", label: t("nav.contact") },
+    { type: "link" as const, to: "/my-orders", label: t("nav.myOrders") },
   ];
+
+  const phone = t("contact.details.phoneNumber");
+  const email = t("contact.details.emailAddress");
 
   return (
     <footer className="bg-primary text-white">
@@ -34,9 +39,9 @@ const Footer = () => {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {/* Brand */}
           <div className="flex flex-col items-start">
-            <Link to="/">
+            <Link to="/" className="block w-full max-w-xs">
               <img
-                className="h-auto w-auto max-w-2/3 object-contain"
+                className="h-[120px] w-full object-cover md:h-[128px]"
                 src={blacklogo}
                 alt="Restaurant logo"
               />
@@ -80,7 +85,7 @@ const Footer = () => {
                   <FaMapMarkerAlt className="text-sm" aria-hidden />
                 </span>
                 <span className="text-sm leading-relaxed text-white/80">
-                  {t("footer.location")}
+                  {t("contact.details.locationAddress")}
                 </span>
               </li>
               <li className="flex items-center gap-3">
@@ -88,10 +93,21 @@ const Footer = () => {
                   <FaPhone className="text-sm" aria-hidden />
                 </span>
                 <a
-                  href={`tel:${t("footer.phone").replace(/\s/g, "")}`}
+                  href={`tel:${phone.replace(/\s/g, "")}`}
                   className="text-sm text-white/80 transition-colors hover:text-white"
                 >
-                  {t("footer.phone")}
+                  {phone}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15">
+                  <FaEnvelope className="text-sm" aria-hidden />
+                </span>
+                <a
+                  href={`mailto:${email}`}
+                  className="break-all text-sm text-white/80 transition-colors hover:text-white"
+                >
+                  {email}
                 </a>
               </li>
             </ul>
@@ -102,7 +118,6 @@ const Footer = () => {
             <h5 className="mb-4 text-base font-semibold uppercase tracking-wide text-white">
               {t("footer.followUs")}
             </h5>
-            <p className="mb-4 text-sm text-white/75">{t("footer.socialHint")}</p>
             <div className="flex gap-3">
               <a
                 href="https://facebook.com"
@@ -127,7 +142,8 @@ const Footer = () => {
         </div>
 
         <div className="mt-10 border-t border-white/15 pt-6 text-center text-sm text-white/70">
-          © {year} Restaurant. {t("footer.rights")}
+          © {year} Pizzeria Zhuri.{" "}
+          {t("footer.rights")}
         </div>
       </div>
     </footer>

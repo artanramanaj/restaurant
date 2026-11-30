@@ -1,5 +1,7 @@
 import dotenv from "dotenv";
-dotenv.config();
+import { fileURLToPath } from "url";
+// Load .env from the project root regardless of where the server is started from
+dotenv.config({ path: fileURLToPath(new URL("../.env", import.meta.url)) });
 import express, { Request, Response } from "express";
 import mongoose from "mongoose";
 import productRouter from "./routes/productRoutes.js";

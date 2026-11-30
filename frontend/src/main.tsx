@@ -33,6 +33,7 @@ import {
   DashboardOrderDetailsScreen,
   ProfileScreen,
   ContactScreen,
+  MyOrdersScreen,
   JobsScreen,
   JobDetailsScreen,
   DashboardJobsScreen,
@@ -54,6 +55,7 @@ const router = createBrowserRouter(
       <Route path="/login" element={<LoginScreen />} />
       <Route path="/forget-password" element={<ForgetPasswordScreen />} />
       <Route path="/checkout" element={<CheckoutScreen />} />
+      <Route path="/my-orders" element={<MyOrdersScreen />} />
       <Route path="/jobs" element={<JobsScreen />} />
       <Route path="/job/:id" element={<JobDetailsScreen />} />
       {/* private routes */}

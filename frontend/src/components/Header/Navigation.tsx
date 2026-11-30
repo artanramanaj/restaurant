@@ -34,6 +34,9 @@ const Navigation = () => {
         <li>
           <NavLink to="/contact">{t("nav.contact")}</NavLink>
         </li>
+        <li>
+          <NavLink to="/my-orders">{t("nav.myOrders")}</NavLink>
+        </li>
       </ul>
 
       <div className="flex w-fit items-center gap-2 rounded bg-white px-4 py-1 text-primary">

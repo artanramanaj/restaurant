@@ -20,7 +20,12 @@ const OrderDetails = () => {
     paymentMethod,
     totalPrice,
     orderType,
+    customer,
+    user,
   } = order;
+
+  const customerPhone: string | undefined =
+    customer?.phone || deliveryAddress?.phone;
 
   const shortId = `#${_id.slice(-10).toUpperCase()}`;
 
@@ -115,7 +120,7 @@ const OrderDetails = () => {
                         {item.name}
                       </span>
                       <span className="text-base font-bold text-red-600  ml-2 flex-shrink-0">
-                        ${(item.price * item.quantity).toFixed(2)}
+                        €{(item.price * item.quantity).toFixed(2)}
                       </span>
                     </div>
                     {item.description && (
@@ -125,10 +130,10 @@ const OrderDetails = () => {
                     )}
                     <div className="flex gap-2 flex-wrap">
                       <span className="bg-stone-100 text-neutral-500 border border-stone-200 rounded px-2 py-0.5 text-[10px] font-bold tracking-wide ">
-                        QTY {item.qty}
+                        QTY {item.quantity}
                       </span>
                       <span className="bg-stone-100 text-neutral-500 border border-stone-200 rounded px-2 py-0.5 text-[10px] font-bold tracking-wide ">
-                        ${item.price.toFixed(2)} each
+                        €{item.price.toFixed(2)} each
                       </span>
                     </div>
                   </div>
@@ -146,20 +151,17 @@ const OrderDetails = () => {
                     Delivery Address
                   </span>
                 </div>
-                {deliveryAddress?.phone && (
-                  <p className="text-sm font-bold text-neutral-900 mb-1">
-                    {deliveryAddress.phone}
+                {deliveryAddress?.street ? (
+                  <p className="text-sm text-neutral-700 leading-relaxed">
+                    {deliveryAddress.street}
+                    <br />
+                    {deliveryAddress.city}
+                  </p>
+                ) : (
+                  <p className="text-sm text-neutral-500">
+                    Takeaway — customer picks up
                   </p>
                 )}
-                <p className="text-xs text-neutral-500  leading-relaxed">
-                  {deliveryAddress?.street && (
-                    <>
-                      {deliveryAddress.street}
-                      <br />
-                    </>
-                  )}
-                  {deliveryAddress?.city}
-                </p>
               </div>
 
               {/* Payment Method */}
@@ -189,6 +191,54 @@ const OrderDetails = () => {
 
           {/* Right Column */}
           <div className="flex flex-col gap-4">
+            {/* Customer */}
+            <div className="bg-white rounded-2xl p-6 shadow-md">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-lg font-bold text-neutral-900">Customer</h2>
+                <span
+                  className={`text-[10px] font-bold uppercase tracking-widest font-sans px-2.5 py-1 rounded-full border ${user ? "text-blue-700 border-blue-100 bg-blue-50" : "text-neutral-500 border-neutral-200 bg-stone-50"}`}
+                >
+                  {user ? "Registered" : "Guest"}
+                </span>
+              </div>
+
+              <p className="text-[10px] font-bold tracking-widest text-neutral-400 uppercase font-sans mb-1">
+                Name
+              </p>
+              <p className="text-base font-bold text-neutral-900 mb-4">
+                {customer?.name || "—"}
+              </p>
+
+              <p className="text-[10px] font-bold tracking-widest text-neutral-400 uppercase font-sans mb-1">
+                Phone
+              </p>
+              {customerPhone ? (
+                <a
+                  href={`tel:${customerPhone.replace(/\s/g, "")}`}
+                  className="text-base font-bold text-red-600 hover:underline"
+                >
+                  📞 {customerPhone}
+                </a>
+              ) : (
+                <p className="text-base text-neutral-400">—</p>
+              )}
+
+              {user && (
+                <>
+                  <div className="h-px bg-stone-100 my-4" />
+                  <p className="text-[10px] font-bold tracking-widest text-neutral-400 uppercase font-sans mb-1">
+                    Account
+                  </p>
+                  <p className="text-sm font-semibold text-neutral-800">
+                    {user.username}
+                  </p>
+                  <p className="text-xs text-neutral-500 font-sans break-all">
+                    {user.email}
+                  </p>
+                </>
+              )}
+            </div>
+
             {/* Order Summary */}
             <div className="bg-white rounded-2xl p-6 shadow-md">
               <h2 className="text-lg font-bold text-neutral-900 mb-5">
@@ -205,7 +255,7 @@ const OrderDetails = () => {
                 </p>
                 <div className="flex items-center gap-3">
                   <span className="text-4xl font-extrabold text-red-600 leading-none">
-                    ${totalPrice.toFixed(2)}
+                    €{totalPrice.toFixed(2)}
                   </span>
                   <span className="text-xs font-semibold text-red-500 font-sans">
                     ✓ Verified

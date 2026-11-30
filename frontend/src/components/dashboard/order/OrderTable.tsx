@@ -14,17 +14,18 @@ type OrderItem = {
 
 type Order = {
   _id: string;
-  user?: string;
+  user?: { _id: string; username: string; email: string } | null;
+  customer?: { name?: string; phone?: string };
   items: OrderItem[];
   totalPrice: number;
   paymentMethod: string;
   status: string;
   orderType: string;
   deliveryAddress?: {
-    street: string;
-    city: string;
-    phone: string;
-  };
+    street?: string;
+    city?: string;
+    phone?: string;
+  } | null;
   completedAt?: string;
   createdAt: string;
   updatedAt: string;
@@ -68,6 +69,9 @@ const OrderTable = ({ body }: Props) => {
         <thead>
           <tr className="bg-primary text-white uppercase text-sm tracking-wider">
             <th className="px-5 py-4 font-semibold whitespace-nowrap">ID</th>
+            <th className="px-5 py-4 font-semibold whitespace-nowrap">
+              Customer
+            </th>
             <th className="px-5 py-4 font-semibold whitespace-nowrap">Items</th>
             <th className="px-5 py-4 font-semibold whitespace-nowrap">Total</th>
             <th className="px-5 py-4 font-semibold whitespace-nowrap">Type</th>
@@ -97,6 +101,41 @@ const OrderTable = ({ body }: Props) => {
               `}
             >
               <TableData data={order?._id} />
+
+              {/* Customer */}
+              <td className="px-5 py-3">
+                {(() => {
+                  const phone =
+                    order.customer?.phone || order.deliveryAddress?.phone;
+                  return (
+                    <div className="flex flex-col gap-1 min-w-35">
+                      <span className="text-white text-sm font-semibold">
+                        {order.customer?.name || "—"}
+                      </span>
+                      {phone ? (
+                        <a
+                          href={`tel:${phone.replace(/\s/g, "")}`}
+                          className="text-gray-300 text-xs hover:text-primary"
+                        >
+                          {phone}
+                        </a>
+                      ) : (
+                        <span className="text-gray-600 text-xs">no phone</span>
+                      )}
+                      <span
+                        title={
+                          order.user
+                            ? `${order.user.username} · ${order.user.email}`
+                            : undefined
+                        }
+                        className={`w-fit text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full ${order.user ? "bg-blue-500/20 text-blue-400" : "bg-gray-500/20 text-gray-400"}`}
+                      >
+                        {order.user ? "Registered" : "Guest"}
+                      </span>
+                    </div>
+                  );
+                })()}
+              </td>
 
               {/* Items */}
               {/* <td className="px-5 py-3">
@@ -128,16 +167,13 @@ const OrderTable = ({ body }: Props) => {
 
               {/* Delivery Address */}
               <td className="px-5 py-3">
-                {order.deliveryAddress ? (
+                {order.deliveryAddress?.street ? (
                   <div className="flex flex-col gap-0.5">
                     <span className="text-gray-300 text-xs">
                       {order.deliveryAddress.street}
                     </span>
                     <span className="text-gray-400 text-xs">
                       {order.deliveryAddress.city}
-                    </span>
-                    <span className="text-gray-400 text-xs">
-                      {order.deliveryAddress.phone}
                     </span>
                   </div>
                 ) : (

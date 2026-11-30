@@ -3,6 +3,7 @@ import { Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
 import { customError } from "../middleware/errorHandler.js";
 import asyncHandler from "express-async-handler";
+import crypto from "crypto";
 
 export const getOrders = asyncHandler(async (req: Request, res: Response) => {
   const limit = Number(req.query.limit) || 6;
@@ -12,6 +13,7 @@ export const getOrders = asyncHandler(async (req: Request, res: Response) => {
   const total = await Order.countDocuments();
 
   const orders = await Order.find({})
+    .populate("user", "username email")
     .skip(skip)
     .limit(limit)
     .sort({ createdAt: -1 });
@@ -31,7 +33,9 @@ export const getOrders = asyncHandler(async (req: Request, res: Response) => {
 export const getOrder = asyncHandler(async (req: Request, res: Response) => {
   const { id } = req.params;
 
-  const order = await Order.findById(id).exec();
+  const order = await Order.findById(id)
+    .populate("user", "username email")
+    .exec();
 
   if (!order) {
     throw new customError(
@@ -44,7 +48,7 @@ export const getOrder = asyncHandler(async (req: Request, res: Response) => {
 });
 
 export const createOrder = asyncHandler(async (req: Request, res: Response) => {
-  const { items, deliveryAddress, orderType } = req.body;
+  const { items, deliveryAddress, orderType, customer } = req.body;
   if (!items || items.length === 0) {
     throw new customError("No order items", StatusCodes.BAD_REQUEST);
   }
@@ -62,16 +66,79 @@ export const createOrder = asyncHandler(async (req: Request, res: Response) => {
     0,
   );
 
+  // Guests get a secret token so they can look up this order later
+  const guestToken = req.user ? null : crypto.randomBytes(24).toString("hex");
+
   const order = await Order.create({
     user: req.user?.id || null,
+    customer: { name: customer.name.trim(), phone: customer.phone.trim() },
     items,
     totalPrice,
     orderType,
     deliveryAddress: orderType === "delivery" ? deliveryAddress : null,
+    guestToken,
   });
 
-  res.status(StatusCodes.CREATED).json({ message: "Order created", order });
+  const orderObj = order.toObject();
+  delete (orderObj as { guestToken?: string | null }).guestToken;
+
+  res.status(StatusCodes.CREATED).json({
+    message: "Order created",
+    order: orderObj,
+    ...(guestToken && { guestToken }),
+  });
 });
+
+export const getMyOrders = asyncHandler(
+  async (req: Request, res: Response) => {
+    const limit = Number(req.query.limit) || 5;
+    const page = Number(req.query.page) || 1;
+    const skip = (page - 1) * limit;
+    const filter = { user: req.user!.id };
+
+    const total = await Order.countDocuments(filter);
+    const orders = await Order.find(filter)
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
+
+    res.status(StatusCodes.OK).json({
+      orders,
+      pagination: {
+        total,
+        pages: Math.ceil(total / limit),
+        page,
+      },
+    });
+  },
+);
+
+type GuestOrderRef = { id: string; token: string };
+
+const guestOrdersFilter = (orders: GuestOrderRef[]) => ({
+  user: null,
+  $or: orders.map((o) => ({ _id: o.id, guestToken: o.token })),
+});
+
+export const getGuestOrders = asyncHandler(
+  async (req: Request, res: Response) => {
+    const { orders } = req.body as { orders: GuestOrderRef[] };
+    const result = await Order.find(guestOrdersFilter(orders)).sort({
+      createdAt: -1,
+    });
+    res.status(StatusCodes.OK).json({ orders: result });
+  },
+);
+
+export const claimGuestOrders = asyncHandler(
+  async (req: Request, res: Response) => {
+    const { orders } = req.body as { orders: GuestOrderRef[] };
+    const result = await Order.updateMany(guestOrdersFilter(orders), {
+      $set: { user: req.user!.id, guestToken: null },
+    });
+    res.status(StatusCodes.OK).json({ claimed: result.modifiedCount });
+  },
+);
 
 export const updateOrderStatus = asyncHandler(
   async (req: Request, res: Response) => {

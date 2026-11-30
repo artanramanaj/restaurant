@@ -20,6 +20,12 @@ const orderSchema = new Schema(
       ref: "User",
       required: false,
     },
+    // Contact details of whoever placed the order (required by the API, not here,
+    // so older orders without it can still be saved)
+    customer: {
+      name: { type: String, trim: true },
+      phone: { type: String, trim: true },
+    },
     items: [orderItemSchema],
     totalPrice: { type: Number, required: true },
     paymentMethod: {
@@ -44,6 +50,8 @@ const orderSchema = new Schema(
       phone: { type: String },
     },
     completedAt: { type: Date, default: null },
+    // Secret used by guests to look up their own orders; never returned by default
+    guestToken: { type: String, default: null, select: false },
   },
   { timestamps: true },
 );

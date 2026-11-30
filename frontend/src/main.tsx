@@ -33,6 +33,13 @@ import {
   DashboardOrderDetailsScreen,
   ProfileScreen,
   ContactScreen,
+  MyOrdersScreen,
+  JobsScreen,
+  JobDetailsScreen,
+  DashboardJobsScreen,
+  CreateJobScreen,
+  EditJobScreen,
+  JobApplicationsScreen,
 } from "@/screens/index.ts";
 import { Provider } from "react-redux";
 import { store } from "./store/store";
@@ -48,6 +55,9 @@ const router = createBrowserRouter(
       <Route path="/login" element={<LoginScreen />} />
       <Route path="/forget-password" element={<ForgetPasswordScreen />} />
       <Route path="/checkout" element={<CheckoutScreen />} />
+      <Route path="/my-orders" element={<MyOrdersScreen />} />
+      <Route path="/jobs" element={<JobsScreen />} />
+      <Route path="/job/:id" element={<JobDetailsScreen />} />
       {/* private routes */}
       <Route element={<PrivateRoute />}>
         <Route path="/profile" element={<ProfileScreen />} />
@@ -82,6 +92,13 @@ const router = createBrowserRouter(
         <Route
           path="/admin/orders/:id"
           element={<DashboardOrderDetailsScreen />}
+        />
+        <Route path="/admin/jobs" element={<DashboardJobsScreen />} />
+        <Route path="/admin/jobs/create" element={<CreateJobScreen />} />
+        <Route path="/admin/jobs/edit/:id" element={<EditJobScreen />} />
+        <Route
+          path="/admin/jobs/:id/applications"
+          element={<JobApplicationsScreen />}
         />
       </Route>
     </Route>,

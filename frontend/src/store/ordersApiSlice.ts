@@ -1,6 +1,33 @@
 import { apiSlice } from "./apiSlice";
+import type { GuestOrderRef } from "@/utils/guestOrders";
 type TotalCategoryResponse = {
   total: number;
+};
+
+export type OrderItem = {
+  _id: string;
+  product: string;
+  name: string;
+  image: string;
+  price: number;
+  quantity: number;
+};
+
+export type CustomerOrder = {
+  _id: string;
+  items: OrderItem[];
+  totalPrice: number;
+  paymentMethod: string;
+  status: "pending" | "confirmed" | "delivered" | "taken" | "cancelled";
+  orderType: "delivery" | "takeaway";
+  customer?: { name?: string; phone?: string };
+  deliveryAddress?: { street?: string; city?: string; phone?: string } | null;
+  createdAt: string;
+};
+
+type MyOrdersResponse = {
+  orders: CustomerOrder[];
+  pagination: { total: number; pages: number; page: number };
 };
 const ordersApiSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -51,6 +78,33 @@ const ordersApiSlice = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ["Order"],
     }),
+    getMyOrders: builder.query<
+      MyOrdersResponse,
+      { limit?: number; page?: number }
+    >({
+      query: ({ limit = 5, page = 1 }) =>
+        `/orders/my?limit=${limit}&page=${page}`,
+      providesTags: ["Order"],
+    }),
+    getGuestOrders: builder.query<
+      { orders: CustomerOrder[] },
+      GuestOrderRef[]
+    >({
+      query: (orders) => ({
+        url: "/orders/guest",
+        method: "POST",
+        body: { orders },
+      }),
+      providesTags: ["Order"],
+    }),
+    claimGuestOrders: builder.mutation<{ claimed: number }, GuestOrderRef[]>({
+      query: (orders) => ({
+        url: "/orders/claim",
+        method: "POST",
+        body: { orders },
+      }),
+      invalidatesTags: ["Order"],
+    }),
   }),
 });
 
@@ -61,4 +115,7 @@ export const {
   useDeleteOrderMutation,
   useGetTotalOrdersQuery,
   useUpdateOrderStatusMutation,
+  useGetMyOrdersQuery,
+  useGetGuestOrdersQuery,
+  useClaimGuestOrdersMutation,
 } = ordersApiSlice;

@@ -30,6 +30,14 @@ const DropDown = ({ userInfo, setDropdownOpen, handleLogout }: Props) => {
           {t("dropdown.profile")}
         </Link>
 
+        <Link
+          to="/my-orders"
+          onClick={() => setDropdownOpen(false)}
+          className="rounded-xl px-3 py-2.5 text-sm font-medium text-lightblack hover:bg-light-red transition-colors"
+        >
+          {t("dropdown.myOrders")}
+        </Link>
+
         {userInfo.role === "admin" && (
           <Link
             to="/admin"

@@ -15,5 +15,12 @@ export { default as EditCategoryScreen } from "./dashboard/category/EditCategory
 export { default as DashboardUsersScreen } from "./dashboard/user/DashboardUsersScreen";
 export { default as DashboardOrderScreen } from "./dashboard/order/DashboardOrderScreen";
 export { default as CheckoutScreen } from "./CheckoutScreen";
+export { default as MyOrdersScreen } from "./MyOrdersScreen";
 export { default as DashboardOrderDetailsScreen } from "./dashboard/order/DashboardOrderDetailsScreen";
 export { default as ProfileScreen } from "./ProfileScreen";
+export { default as JobsScreen } from "./JobsScreen";
+export { default as JobDetailsScreen } from "./JobDetailsScreen";
+export { default as DashboardJobsScreen } from "./dashboard/job/DashboardJobsScreen";
+export { default as CreateJobScreen } from "./dashboard/job/CreateJobScreen";
+export { default as EditJobScreen } from "./dashboard/job/EditJobScreen";
+export { default as JobApplicationsScreen } from "./dashboard/job/JobApplicationsScreen";

@@ -1,9 +1,16 @@
-import { UserCard, ProductCard, OrderCard, CategoryCard } from "@/components";
+import {
+  UserCard,
+  ProductCard,
+  OrderCard,
+  CategoryCard,
+  DashboardJobCard,
+} from "@/components";
 import { useGetTotalUsersQuery } from "@/store/userApiSlice";
 import { Spinner } from "@/components";
 import { useGetTotalProductsQuery } from "@/store/productsApiSlice";
 import { useGetTotalCategoriesQuery } from "@/store/categoriesApiSlice";
 import { useGetTotalOrdersQuery } from "@/store/ordersApiSlice";
+import { useGetTotalJobsQuery } from "@/store/jobsApiSlice";
 
 const Dashboard = () => {
   const { data, isLoading } = useGetTotalUsersQuery();
@@ -12,8 +19,15 @@ const Dashboard = () => {
   const { data: categories, isLoading: categoryLoading } =
     useGetTotalCategoriesQuery();
   const { data: orders, isLoading: orderLoading } = useGetTotalOrdersQuery();
+  const { data: jobs, isLoading: jobLoading } = useGetTotalJobsQuery();
 
-  if (isLoading || productLoading || categoryLoading || orderLoading)
+  if (
+    isLoading ||
+    productLoading ||
+    categoryLoading ||
+    orderLoading ||
+    jobLoading
+  )
     return <Spinner />;
 
   return (
@@ -22,6 +36,7 @@ const Dashboard = () => {
       <ProductCard count={products?.total ?? 0} />
       <OrderCard count={orders?.total ?? 0} />
       <CategoryCard count={categories?.total ?? 0} />
+      <DashboardJobCard count={jobs?.total ?? 0} />
     </div>
   );
 };

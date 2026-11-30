@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import productRouter from "./routes/productRoutes.js";
 import categoryRouter from "./routes/categoryRoutes.js";
 import orderRouter from "./routes/orderRoutes.js";
+import jobRouter from "./routes/jobRoutes.js";
 import errorHandler from "./middleware/errorHandler.js";
 import userRouter from "./routes/userRoutes.js";
 import cookieParser from "cookie-parser";
@@ -24,6 +25,7 @@ app.use("/api/users", userRouter);
 app.use("/api/categories", categoryRouter);
 app.use("/api/orders", orderRouter);
 app.use("/api/products", productRouter);
+app.use("/api/jobs", jobRouter);
 app.get("/", (req: Request, res: Response) => {
   res.send("Hello from TypeScript + Express!");
 });

@@ -98,7 +98,7 @@ const Checkout = () => {
                   {t("checkout.orderType.title")}
                 </h2>
               </div>
-              <div className="grid grid-cols-2 rounded-xl border border-gray-200 overflow-hidden">
+              <div className="grid grid-cols-1 md:grid-cols-2 rounded-xl border border-gray-200 overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setValue("orderType", "delivery")}
@@ -138,7 +138,7 @@ const Checkout = () => {
                     />
                     {errors.street && <p className="text-red-500 text-xs mt-1">{errors.street.message}</p>}
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[11px] font-bold tracking-widest uppercase text-gray-400">
                         {t("checkout.deliveryAddress.city")}
@@ -195,8 +195,8 @@ const Checkout = () => {
 
           {/* Right column */}
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 h-fit sticky top-8">
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="text-base font-bold text-gray-900">{t("checkout.summary.title")}</h2>
+            <div className="grid grid-cols-1  items-center justify-between mb-5">
+              <h2 className="text-base font-bold text-gray-900 text-center md:text-left">{t("checkout.summary.title")}</h2>
               <span className="text-[11px] font-bold tracking-widest uppercase text-primary border border-primary/30 px-2 py-1 rounded-full">
                 {t("checkout.summary.status")}
               </span>

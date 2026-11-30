@@ -18,7 +18,7 @@ const Details = () => {
             <p className="text-sm font-bold text-gray-900">{t("contact.details.locationTitle")}</p>
             <p className="text-xs text-gray-500 leading-relaxed">
               {t("contact.details.locationAddress")}
-              Peje, Kosovo
+            
             </p>
           </div>
         </div>
@@ -52,8 +52,8 @@ const Details = () => {
 
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between border-b border-white/20 pb-3">
-            <span className="text-sm text-white/80">{t("contact.hours.mondayThursday")}</span>
-            <span className="text-sm font-semibold text-white">{t("contact.hours.mondayThursdayHours")}</span>
+            <span className="text-sm text-white/80">{t("contact.hours.mondaySaturday")}</span>
+            <span className="text-sm font-semibold text-white">{t("contact.hours.mondaySaturdayHours")}</span>
           </div>
          
           <div className="flex items-center justify-between">

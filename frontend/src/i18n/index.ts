@@ -30,160 +30,159 @@ const resources = {
         description:
           "Enjoy freshly prepared dishes made with quality ingredients and real care. Whether you’re here for a quick bite or a relaxed meal, we’re ready to serve food that brings people together.",
       },
-    about: {
-  storyButton: "Our Story",
-  title: "A Taste of Tradition",
-  description:
-    "For years we have been serving our community with recipes passed down through generations. Every dish is prepared with fresh ingredients and the same passion that started our kitchen.",
-  imageAlt: "Restaurant interior",
-  content: {
-    title: "The ZHURI Way",
-    description:
-      "At ZHURI, we believe that exceptional pizza is an art form that requires time, patience, and an uncompromising commitment to quality. Our journey begins with the dough.",
-   
-  },
-  features: {
-    dop: {
-      title: "D.O.P. Certified",
-      description:
-        "We source only the finest D.O.P. ingredients directly from Italy. From the sun-ripened San Marzano tomatoes to the creamy Mozzarella di Bufala Campana.",
-    },
-    hours: {
-      title: "48 Hours",
-      description: "Slow fermentation process for the perfect crust.",
-    },
-  },
-  values: {
-  title: "Our Values",
-  sustainability: {
-    title: "Sustainability",
-    description: "We are committed to eco-friendly practices, from sourcing local ingredients to reducing waste in everything we do.",
-  },
-  quality: {
-    title: "Quality",
-    description: "Every ingredient is carefully selected and every dish crafted to the highest standard, because you deserve nothing less.",
-  },
-  community: {
-    title: "Community",
-    description: "We are more than a restaurant — we are a gathering place where neighbors become friends and every meal tells a story.",
-  },
-},
-},
-contact: {
-  title: "Contact Us",
-  description:
-    "Whether you have a question about our artisanal process, want to book a large party, or simply want to say ciao, we're here.",
-  checkboxItems: {
-    menu: "Questions about our menu or ingredients",
-    reservations: "Reservations for large groups or events",
-    feedback: "Feedback about your experience",
-    partnership: "Partnership or catering inquiries",
-  },
-  form: {
-    title: "Send us a Message !",
-    fullname: "Full Name",
-    fullnamePlaceholder: "John Doe",
-    mobile: "Mobile Number",
-    mobilePlaceholder: "+1 000 000 0000",
-    message: "Message",
-    messagePlaceholder: "Write your message here...",
-    submit: "Send Message",
-  },
-  details: {
-    title: "The Details",
-    locationTitle: "Roma Centrale",
-    locationAddress: "Via della Vite, 14 \n 00187 Roma RM, Italy",
-    phoneTitle: "Phone",
-    phoneNumber: "+39 06 1234 5678",
-    emailTitle: "Email",
-    emailAddress: "ciao@rossomoderno.it",
-  },
-  hours: {
-    title: "Service Hours",
-    mondayThursday: "Monday - Thursday",
-    mondayThursdayHours: "12:00 - 22:30",
-    fridaySaturday: "Friday - Saturday",
-    fridaySaturdayHours: "12:00 - 23:30",
-    sunday: "Sunday",
-    sundayHours: "13:00 - 22:00",
-  },
-},
-login: {
-  welcomeBack: "Welcome Back",
-  signInToAccount: "Sign in to your account",
-  emailAddress: "Email Address",
-  emailPlaceholder: "john@example.com",
+      about: {
+        storyButton: "Our Story",
+        title: "A Taste of Tradition",
+        description:
+          "For years we have been serving our community with recipes passed down through generations. Every dish is prepared with fresh ingredients and the same passion that started our kitchen.",
+        imageAlt: "Restaurant interior",
+        content: {
+          title: "The ZHURI Way",
+          description:
+            "At ZHURI, we believe that exceptional pizza is an art form that requires time, patience, and an uncompromising commitment to quality. Our journey begins with the dough.",
+        },
+        features: {
+          dop: {
+            title: "D.O.P. Certified",
+            description:
+              "We source only the finest D.O.P. ingredients directly from Italy. From the sun-ripened San Marzano tomatoes to the creamy Mozzarella di Bufala Campana.",
+          },
+          hours: {
+            title: "48 Hours",
+            description: "Slow fermentation process for the perfect crust.",
+          },
+        },
+        values: {
+          title: "Our Values",
+          sustainability: {
+            title: "Sustainability",
+            description:
+              "We are committed to eco-friendly practices, from sourcing local ingredients to reducing waste in everything we do.",
+          },
+          quality: {
+            title: "Quality",
+            description:
+              "Every ingredient is carefully selected and every dish crafted to the highest standard, because you deserve nothing less.",
+          },
+          community: {
+            title: "Community",
+            description:
+              "We are more than a restaurant — we are a gathering place where neighbors become friends and every meal tells a story.",
+          },
+        },
+      },
+      contact: {
+        title: "Contact Us",
+        description:
+          "Whether you have a question about our artisanal process, want to book a large party, or simply want to say ciao, we're here.",
+        checkboxItems: {
+          menu: "Questions about our menu or ingredients",
+          reservations: "Reservations for large groups or events",
+          feedback: "Feedback about your experience",
+          partnership: "Partnership or catering inquiries",
+        },
+        form: {
+          title: "Send us a Message !",
+          fullname: "Full Name",
+          fullnamePlaceholder: "John Doe",
+          mobile: "Mobile Number",
+          mobilePlaceholder: "+1 000 000 0000",
+          message: "Message",
+          messagePlaceholder: "Write your message here...",
+          submit: "Send Message",
+        },
+        details: {
+          title: "The Details",
+          locationTitle: "Peja",
+          locationAddress: "Street Wesley Clark",
+          phoneTitle: "Phone",
+          phoneNumber: "049 359 225",
+          emailTitle: "Email",
+          emailAddress: "piceriazhuri@gmail.com",
+        },
+        hours: {
+          title: "Service Hours",
+          mondaySaturday: "Monday - Saturday",
+          mondaySaturdayHours: "06:00 - 22:00",
+          sunday: "Sunday",
+          sundayHours: "06:30 - 20:00",
+        },
+      },
+      login: {
+        welcomeBack: "Welcome Back",
+        signInToAccount: "Sign in to your account",
+        emailAddress: "Email Address",
+        emailPlaceholder: "john@example.com",
 
-  password: "Password",
-  passwordPlaceholder: "Your password",
-  forgotPassword: "Forgot password?",
+        password: "Password",
+        passwordPlaceholder: "Your password",
+        forgotPassword: "Forgot password?",
 
-  signIn: "Sign In",
+        signIn: "Sign In",
 
-  noAccount: "Don't have an account?",
-  createOne: "Create one",
-},
-register: {
-  title: "Create Account",
-  subtitle: "Start your culinary journey today",
+        noAccount: "Don't have an account?",
+        createOne: "Create one",
+      },
+      register: {
+        title: "Create Account",
+        subtitle: "Start your culinary journey today",
 
-  username: "Username",
-  usernamePlaceholder: "johndoe",
+        username: "Username",
+        usernamePlaceholder: "johndoe",
 
-  emailAddress: "Email Address",
-  emailPlaceholder: "john@example.com",
+        emailAddress: "Email Address",
+        emailPlaceholder: "john@example.com",
 
-  password: "Password",
-  passwordPlaceholder: "Min. 8 characters",
+        password: "Password",
+        passwordPlaceholder: "Min. 8 characters",
 
-  confirmPassword: "Confirm Password",
-  confirmPasswordPlaceholder: "Repeat your password",
+        confirmPassword: "Confirm Password",
+        confirmPasswordPlaceholder: "Repeat your password",
 
-  createAccount: "Create My Account",
+        createAccount: "Create My Account",
 
-
-  alreadyHaveAccount: "Already have an account?",
-  signIn: "Sign In",
-},
-checkout: {
-  title: "Checkout",
-  subtitle: "Complete your order for artisanal heat.",
-  orderSuccess: "Order placed successfully!",
-  orderError: "Something went wrong!",
-  orderType: {
-    title: "Order Type",
-    delivery: "Delivery",
-    takeaway: "Takeaway",
-  },
-  deliveryAddress: {
-    title: "Delivery Address",
-    street: "Street Address",
-    streetPlaceholder: "e.g. 123 Via Roma",
-    streetRequired: "Street address is required",
-    city: "City",
-    cityPlaceholder: "Milan",
-    cityRequired: "City is required",
-    phone: "Phone Number",
-    phonePlaceholder: "+39 000 000 0000",
-    phoneRequired: "Phone number is required",
-  },
-  payment: {
-    title: "Payment Method",
-    method: "Cash on Delivery",
-    description: "Pay when your pizza arrives",
-  },
-  summary: {
-    title: "Your Order",
-    status: "Status: Pending",
-    subtotal: "Subtotal",
-    deliveryFee: "Delivery Fee",
-    total: "Total Price",
-    placeOrder: "Place Order",
-    placing: "Placing...",
-    terms: "By placing this order, you agree to our",
-    termsLink: "Terms of Service",
-  },
-},
+        alreadyHaveAccount: "Already have an account?",
+        signIn: "Sign In",
+      },
+      checkout: {
+        title: "Checkout",
+        subtitle: "Complete your order for artisanal heat.",
+        orderSuccess: "Order placed successfully!",
+        orderError: "Something went wrong!",
+        orderType: {
+          title: "Order Type",
+          delivery: "Delivery",
+          takeaway: "Takeaway",
+        },
+        deliveryAddress: {
+          title: "Delivery Address",
+          street: "Street Address",
+          streetPlaceholder: "e.g. 123 Via Roma",
+          streetRequired: "Street address is required",
+          city: "City",
+          cityPlaceholder: "Milan",
+          cityRequired: "City is required",
+          phone: "Phone Number",
+          phonePlaceholder: "+39 000 000 0000",
+          phoneRequired: "Phone number is required",
+        },
+        payment: {
+          title: "Payment Method",
+          method: "Cash on Delivery",
+          description: "Pay when your pizza arrives",
+        },
+        summary: {
+          title: "Your Order",
+          status: "Status: Pending",
+          subtotal: "Subtotal",
+          deliveryFee: "Delivery Fee",
+          total: "Total Price",
+          placeOrder: "Place Order",
+          placing: "Placing...",
+          terms: "By placing this order, you agree to our",
+          termsLink: "Terms of Service",
+        },
+      },
       productSearch: {
         search: "Search Product ...",
       },
@@ -268,159 +267,160 @@ checkout: {
         description:
           "Shijoni pjata të përgatitura të freskëta me përbërës cilësorë dhe kujdes të veçantë. Qoftë për një vakt të shpejtë apo për një darkë të qetë, jemi këtu për t’ju ofruar ushqim që bashkon njerëzit.",
       },
-    about: {
-  storyButton: "Historia Jonë",
-  title: "Shija e Traditës",
-  description:
-    "Prej vitesh shërbejmë komunitetin tonë me receta të transmetuara brez pas brezi. Çdo pjatë përgatitet me përbërës të freskët dhe të njëjtin pasion që nisi kuzhinën tonë.",
-  imageAlt: "Ambienti i restorantit",
-  content: {
-    title: "Mënyra ZHURI",
-    description:
-      "Tek ZHURI, besojmë se pica e jashtëzakonshme është një formë arti që kërkon kohë, durim dhe një përkushtim të palëkundur ndaj cilësisë. Udhëtimi ynë fillon me brumin.",
-  },
-  features: {
-    dop: {
-      title: "I Certifikuar D.O.P.",
-      description:
-        "Përdorim vetëm përbërësit më të mirë D.O.P. direkt nga Italia. Nga domatet San Marzano të pjekura në diell deri te Mozzarella di Bufala Campana kremoze.",
-    },
-    hours: {
-      title: "48 Orë",
-      description: "Procesi i fermentimit të ngadaltë për koren e përsosur.",
-    },
-  },
-  values: {
-  title: "Vlerat Tona",
-  sustainability: {
-    title: "Qëndrueshmëria",
-    description: "Jemi të përkushtuar ndaj praktikave miqësore me mjedisin, nga burimet lokale deri te reduktimi i mbetjeve në gjithçka që bëjmë.",
-  },
-  quality: {
-    title: "Cilësia",
-    description: "Çdo përbërës zgjidhet me kujdes dhe çdo pjatë përgatitet sipas standardit më të lartë, sepse ju meritoni më të mirën.",
-  },
-  community: {
-    title: "Komuniteti",
-    description: "Ne jemi më shumë se një restorant — jemi një vend takimi ku fqinjët bëhen miq dhe çdo vakt tregon një histori.",
-  },
-},
-},
-contact: {
-  title: "Na Kontaktoni",
-  description:
-    "Nëse keni një pyetje rreth procesit tonë artizanal, dëshironi të rezervoni për një grup të madh, ose thjesht dëshironi të thoni ciao, jemi këtu.",
-  checkboxItems: {
-    menu: "Pyetje rreth menusë ose përbërësve tanë",
-    reservations: "Rezervime për grupe të mëdha ose ngjarje",
-    feedback: "Komente rreth përvojës suaj",
-    partnership: "Pyetje për partneritet ose katering",
-  },
-  form: {
-    title:"Na dërgoni nje mesazh !",
-    fullname: "Emri i Plotë",
-    fullnamePlaceholder: "Agim Berisha",
-    mobile: "Numri i Telefonit",
-    mobilePlaceholder: "+383 00 000 000",
-    message: "Mesazhi",
-    messagePlaceholder: "Shkruani mesazhin tuaj këtu...",
-    submit: "Dërgo Mesazhin",
-  },
-  details: {
-    title: "Detajet",
-    locationTitle: "Roma Centrale",
-    locationAddress: "Via della Vite, 14 \n 00187 Roma RM, Itali",
-    phoneTitle: "Telefoni",
-    phoneNumber: "+39 06 1234 5678",
-    emailTitle: "Email",
-    emailAddress: "ciao@rossomoderno.it",
-  },
-  hours: {
-    title: "Orët e Shërbimit",
-    mondayThursday: "E Hënë - E Enjte",
-    mondayThursdayHours: "12:00 - 22:30",
-    fridaySaturday: "E Premte - E Shtunë",
-    fridaySaturdayHours: "12:00 - 23:30",
-    sunday: "E Diel",
-    sundayHours: "13:00 - 22:00",
-  },
-},
-login: {
-  welcomeBack: "Mirë se u rikthyet",
-  signInToAccount: "Hyni në llogarinë tuaj",
-  emailAddress: "Adresa e Email-it",
-  emailPlaceholder: "shembull@domain.com",
+      about: {
+        storyButton: "Historia Jonë",
+        title: "Shija e Traditës",
+        description:
+          "Prej vitesh shërbejmë komunitetin tonë me receta të transmetuara brez pas brezi. Çdo pjatë përgatitet me përbërës të freskët dhe të njëjtin pasion që nisi kuzhinën tonë.",
+        imageAlt: "Ambienti i restorantit",
+        content: {
+          title: "Mënyra ZHURI",
+          description:
+            "Tek ZHURI, besojmë se pica e jashtëzakonshme është një formë arti që kërkon kohë, durim dhe një përkushtim të palëkundur ndaj cilësisë. Udhëtimi ynë fillon me brumin.",
+        },
+        features: {
+          dop: {
+            title: "I Certifikuar D.O.P.",
+            description:
+              "Përdorim vetëm përbërësit më të mirë D.O.P. direkt nga Italia. Nga domatet San Marzano të pjekura në diell deri te Mozzarella di Bufala Campana kremoze.",
+          },
+          hours: {
+            title: "48 Orë",
+            description:
+              "Procesi i fermentimit të ngadaltë për koren e përsosur.",
+          },
+        },
+        values: {
+          title: "Vlerat Tona",
+          sustainability: {
+            title: "Qëndrueshmëria",
+            description:
+              "Jemi të përkushtuar ndaj praktikave miqësore me mjedisin, nga burimet lokale deri te reduktimi i mbetjeve në gjithçka që bëjmë.",
+          },
+          quality: {
+            title: "Cilësia",
+            description:
+              "Çdo përbërës zgjidhet me kujdes dhe çdo pjatë përgatitet sipas standardit më të lartë, sepse ju meritoni më të mirën.",
+          },
+          community: {
+            title: "Komuniteti",
+            description:
+              "Ne jemi më shumë se një restorant — jemi një vend takimi ku fqinjët bëhen miq dhe çdo vakt tregon një histori.",
+          },
+        },
+      },
+      contact: {
+        title: "Na Kontaktoni",
+        description:
+          "Nëse keni një pyetje rreth procesit tonë artizanal, dëshironi të rezervoni për një grup të madh, ose thjesht dëshironi të thoni ciao, jemi këtu.",
+        checkboxItems: {
+          menu: "Pyetje rreth menusë ose përbërësve tanë",
+          reservations: "Rezervime për grupe të mëdha ose ngjarje",
+          feedback: "Komente rreth përvojës suaj",
+          partnership: "Pyetje për partneritet ose katering",
+        },
+        form: {
+          title: "Na dërgoni nje mesazh !",
+          fullname: "Emri i Plotë",
+          fullnamePlaceholder: "Agim Berisha",
+          mobile: "Numri i Telefonit",
+          mobilePlaceholder: "+383 00 000 000",
+          message: "Mesazhi",
+          messagePlaceholder: "Shkruani mesazhin tuaj këtu...",
+          submit: "Dërgo Mesazhin",
+        },
+        details: {
+          title: "Detajet",
+          locationTitle: "Pejë",
+          locationAddress: "Rruga Wesley Clark",
+          phoneTitle: "Telefoni",
+          phoneNumber: "049 359 225",
+          emailTitle: "Email",
+          emailAddress: "piceriazhuri@gmail.com",
+        },
+        hours: {
+          title: "Orari i punës",
+          mondaySaturday: "E Hënë - E Shtunë",
+          mondaySaturdayHours: "06:00 - 22:00",
+          sunday: "E Diel",
+          sundayHours: "06:30 - 20:00",
+        },
+      },
+      login: {
+        welcomeBack: "Mirë se u rikthyet",
+        signInToAccount: "Hyni në llogarinë tuaj",
+        emailAddress: "Adresa e Email-it",
+        emailPlaceholder: "shembull@domain.com",
 
-  password: "Fjalëkalimi",
-  passwordPlaceholder: "Fjalëkalimi juaj",
-  forgotPassword: "Keni harruar fjalëkalimin?",
+        password: "Fjalëkalimi",
+        passwordPlaceholder: "Fjalëkalimi juaj",
+        forgotPassword: "Keni harruar fjalëkalimin?",
 
-  signIn: "Kyçu",
+        signIn: "Kyçu",
 
-  noAccount: "Nuk keni llogari?",
-  createOne: "Krijo një",
-},
-register: {
-  title: "Krijo Llogari",
-  subtitle: "Nis udhëtimin tuaj kulinar sot",
+        noAccount: "Nuk keni llogari?",
+        createOne: "Krijo një",
+      },
+      register: {
+        title: "Krijo Llogari",
+        subtitle: "Nis udhëtimin tuaj kulinar sot",
 
-  username: "Emri i Përdoruesit",
-  usernamePlaceholder: "agimberisha",
+        username: "Emri i Përdoruesit",
+        usernamePlaceholder: "agimberisha",
 
-  emailAddress: "Adresa e Email-it",
-  emailPlaceholder: "shembull@domain.com",
+        emailAddress: "Adresa e Email-it",
+        emailPlaceholder: "shembull@domain.com",
 
-  password: "Fjalëkalimi",
-  passwordPlaceholder: "Minimumi 8 karaktere",
+        password: "Fjalëkalimi",
+        passwordPlaceholder: "Minimumi 8 karaktere",
 
-  confirmPassword: "Konfirmo Fjalëkalimin",
-  confirmPasswordPlaceholder: "Përsërit fjalëkalimin",
+        confirmPassword: "Konfirmo Fjalëkalimin",
+        confirmPasswordPlaceholder: "Përsërit fjalëkalimin",
 
-  createAccount: "Krijo Llogarinë Time",
+        createAccount: "Krijo Llogarinë Time",
 
-
-  alreadyHaveAccount: "Keni tashmë një llogari?",
-  signIn: "Kyçu",
-},
-checkout: {
-  title: "Porosia",
-  subtitle: "Përfundo porosinë tënde.",
-  orderSuccess: "Porosia u vendos me sukses!",
-  orderError: "Diçka shkoi gabim!",
-  orderType: {
-    title: "Lloji i Porosisë",
-    delivery: "Dërgim",
-    takeaway: "Merre Vetë",
-  },
-  deliveryAddress: {
-    title: "Adresa e Dërgimit",
-    street: "Rruga",
-    streetPlaceholder: "p.sh. Rruga Fehmi Agani",
-    streetRequired: "Rruga është e detyrueshme",
-    city: "Qyteti",
-    cityPlaceholder: "Prishtinë",
-    cityRequired: "Qyteti është i detyrueshëm",
-    phone: "Numri i Telefonit",
-    phonePlaceholder: "+383 00 000 000",
-    phoneRequired: "Numri i telefonit është i detyrueshëm",
-  },
-  payment: {
-    title: "Mënyra e Pagesës",
-    method: "Para në Dorë",
-    description: "Paguaj kur të mbërrijë pica",
-  },
-  summary: {
-    title: "Porosia Juaj",
-    status: "Statusi: Në Pritje",
-    subtotal: "Nëntotali",
-    deliveryFee: "Tarifa e Dërgimit",
-    total: "Çmimi Total",
-    placeOrder: "Vendos Porosinë",
-    placing: "Duke vendosur...",
-    terms: "Duke vendosur këtë porosi, pranoni",
-    termsLink: "Kushtet e Shërbimit",
-  },
-},
+        alreadyHaveAccount: "Keni tashmë një llogari?",
+        signIn: "Kyçu",
+      },
+      checkout: {
+        title: "Porosia",
+        subtitle: "Përfundo porosinë tënde.",
+        orderSuccess: "Porosia u vendos me sukses!",
+        orderError: "Diçka shkoi gabim!",
+        orderType: {
+          title: "Lloji i Porosisë",
+          delivery: "Dërgim",
+          takeaway: "Merre Vetë",
+        },
+        deliveryAddress: {
+          title: "Adresa e Dërgimit",
+          street: "Rruga",
+          streetPlaceholder: "p.sh. Rruga Fehmi Agani",
+          streetRequired: "Rruga është e detyrueshme",
+          city: "Qyteti",
+          cityPlaceholder: "Prishtinë",
+          cityRequired: "Qyteti është i detyrueshëm",
+          phone: "Numri i Telefonit",
+          phonePlaceholder: "+383 00 000 000",
+          phoneRequired: "Numri i telefonit është i detyrueshëm",
+        },
+        payment: {
+          title: "Mënyra e Pagesës",
+          method: "Para në Dorë",
+          description: "Paguaj kur të mbërrijë pica",
+        },
+        summary: {
+          title: "Porosia Juaj",
+          status: "Statusi: Në Pritje",
+          subtotal: "Nëntotali",
+          deliveryFee: "Tarifa e Dërgimit",
+          total: "Çmimi Total",
+          placeOrder: "Vendos Porosinë",
+          placing: "Duke vendosur...",
+          terms: "Duke vendosur këtë porosi, pranoni",
+          termsLink: "Kushtet e Shërbimit",
+        },
+      },
       productSearch: {
         search: "Kërko produktin...",
       },
@@ -470,7 +470,8 @@ checkout: {
         menu: "Menu",
         contact: "Kontakt",
         followUs: "Na Ndiqni",
-        socialHint: "Qëndroni të informuar për ofertat dhe lajmet tona më të fundit.",
+        socialHint:
+          "Qëndroni të informuar për ofertat dhe lajmet tona më të fundit.",
         location: "Rruga Dëshmorët e Kombit, Tiranë, Shqipëri",
         phone: "+355 44 123 456",
         rights: "Të gjitha të drejtat e rezervuara.",
